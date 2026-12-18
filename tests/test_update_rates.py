@@ -27,6 +27,11 @@ UPDATED = datetime.combine(
 )
 
 
+# Newer than any real rate period, so tests that insert a new period don't
+# start failing once real data for a hard-coded date lands in the repo.
+FUTURE = date(2099, 1, 15)
+
+
 def new_rate(eff=date(2026, 12, 11)):
     return ur.build_rate(eff, SUPPLY, DELIVERY, UPDATED)
 
@@ -50,12 +55,12 @@ def test_build_rate_totals_and_timestamp():
 
 
 def test_merge_rate_inserts_sorted_and_replaces():
-    merged = ur.merge_rate(PRICES, new_rate(), 23.0)
-    assert merged["rates"][0]["effective_date"] == "2026-12-11"
+    merged = ur.merge_rate(PRICES, new_rate(FUTURE), 23.0)
+    assert merged["rates"][0]["effective_date"] == FUTURE.isoformat()
     assert len(merged["rates"]) == len(PRICES["rates"]) + 1
     assert merged["customer_charge"] == 23.0
 
-    again = ur.merge_rate(merged, new_rate(), 23.0)
+    again = ur.merge_rate(merged, new_rate(FUTURE), 23.0)
     assert len(again["rates"]) == len(merged["rates"])
 
     older = ur.merge_rate(PRICES, new_rate(date(2026, 9, 5)), 22.5)
@@ -70,11 +75,12 @@ def test_history_section_matches_existing_format():
 
 
 def test_update_history_inserts_newest_first():
-    out = ur.update_history(HISTORY, new_rate(), 22.5)
-    assert out.index("(Effective: 2026-12-11)") < out.index("(Effective: 2026-11-11)")
-    assert out.count("### December 2026") == 1
+    latest = PRICES["rates"][0]["effective_date"]
+    out = ur.update_history(HISTORY, new_rate(FUTURE), 22.5)
+    assert out.index(f"(Effective: {FUTURE})") < out.index(f"(Effective: {latest})")
+    assert out.count("### January 2099") == 1
     # Re-running replaces rather than duplicating.
-    again = ur.update_history(out, new_rate(), 22.5)
+    again = ur.update_history(out, new_rate(FUTURE), 22.5)
     assert again == out
 
 

@@ -57,6 +57,27 @@ The scraper will attempt to fetch rates from the Central Hudson website and appe
 
 ## Rate History
 
+### December 2026 (Effective: 2026-12-11)
+
+**Supply Charges:**
+- Standard: $0.09859/kWh
+- On-Peak: $0.11924/kWh
+- Off-Peak: $0.05188/kWh
+
+**Delivery Charges:**
+- Standard: $0.14554/kWh
+- On-Peak: $0.15516/kWh
+- Off-Peak: $0.13417/kWh
+
+**Total Rates (Supply + Delivery):**
+- Standard: $0.24413/kWh
+- On-Peak: $0.27440/kWh
+- Off-Peak: $0.18605/kWh
+
+**Customer Charge:** $22.50/month
+
+---
+
 ### November 2026 (Effective: 2026-11-11)
 
 **Supply Charges:**

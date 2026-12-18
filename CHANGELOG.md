@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated with Dec 11, 2026 prices
+
 ## [1.3.9] - 2026-11-17
 
 ### Changed
